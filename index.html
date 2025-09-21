@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="time">
+        <div class="circle" style="--clr: #842a96">
+            <div class="dots hr_dot" ></div>
+            <svg>
+                <circle cx = '70' cy = '70' r = '70'></circle>
+                <circle cx = '70' cy = '70' r = '70' id="hh"></circle>
+            </svg>
+            <div id="hours">00</div>
+        </div>
+        <div class="circle" style="--clr:#af53c2">
+            <div class="dots min_dot" ></div>
+            <svg>
+                <circle cx = '70' cy = '70' r = '70'></circle>
+                <circle cx = '70' cy = '70' r = '70' id="mm"></circle>
+            </svg>
+            <div id="minutes">00</div>
+        </div>
+        <div class="circle" style="--clr:#e481f7">
+            <div class="dots sec_dot" ></div>
+            <svg>
+                <circle cx = '70' cy = '70' r = '70'></circle>
+                <circle cx = '70' cy = '70' r = '70' id="ss"></circle>
+            </svg>
+            <div id="seconds">00</div>
+        </div>
+        <div class="ap">
+            <div id="ampm">AM</div>
+        </div>
+    </div>
+
+ <script >
+
+    setInterval(() =>{
+    let hours = document.getElementById('hours');
+    let minutes = document.getElementById('minutes');
+    let seconds = document.getElementById('seconds');
+    let ampm = document.getElementById('ampm');
+
+
+    let hh = document.getElementById('hh');
+    let mm = document.getElementById('mm');
+    let ss = document.getElementById('ss');
+
+
+    let hr = new Date().getHours();
+    let min = new Date().getMinutes();
+    let sec = new Date().getSeconds();
+
+    let hr_dot = document.querySelector('.hr_dot');
+    let min_dot = document.querySelector('.min_dot');
+    let sec_dot = document.querySelector('.sec_dot');
+    
+
+    let am = hr >= 12 ? 'PM' : 'AM' ;
+
+    //convert 24hr clock intp 12hr clock
+    if(hr > 12){
+       hr = hr - 12;
+       
+    }
+    //add zero before single digit number
+    hr = (hr < 10) ? '0' + hr : hr ;
+    min = (min < 10) ? '0' + min : min ;
+    sec = (sec < 10) ? '0' + sec : sec ; 
+
+
+
+
+    hours.innerHTML = hr + '<br><span>Hours</span>';
+    minutes.innerHTML = min + '<br><span>Minutes</span>';
+    seconds.innerHTML = sec + '<br><span>Seconds</span>';
+    ampm.innerHTML = am;
+
+
+    hh.style.strokeDashoffset = 440 -(440 * hr) / 12;
+    //12 hrs clock
+
+    mm.style.strokeDashoffset = 440 -(440 * min) / 60;
+    //60 min clock
+
+    ss.style.strokeDashoffset = 440 -(440 * sec) / 60;
+    //60 sec clock
+
+
+    hr_dot.style.transform = `rotate(${hr*30}deg)`;
+    //360/12 = 30
+    min_dot.style.transform = `rotate(${min*6}deg)`;
+    // 360/60 = 6
+    sec_dot.style.transform = `rotate(${sec*6}deg)`;
+    // 360/60 = 6
+
+
+
+})
+
+
+
+
+</script>
+</body>
+
+</html>
